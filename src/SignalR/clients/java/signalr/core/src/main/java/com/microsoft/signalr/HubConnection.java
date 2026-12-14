@@ -785,7 +785,7 @@ public class HubConnection implements AutoCloseable {
             connectionState.addInvocation(irq);
 
             AtomicInteger subscriptionCount = new AtomicInteger();
-            ReplaySubject<T> subject = ReplaySubject.create();
+            ReplaySubject<T> subject = ReplaySubject.createWithSize(1);
             Subject<Object> pendingCall = irq.getPendingCall();
             pendingCall.subscribe(result -> {
                         subject.onNext(Utils.<T>cast(returnClass, result));

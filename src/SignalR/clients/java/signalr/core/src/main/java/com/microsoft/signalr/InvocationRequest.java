@@ -6,12 +6,13 @@ package com.microsoft.signalr;
 import java.lang.reflect.Type;
 import java.util.concurrent.CancellationException;
 
-import io.reactivex.rxjava3.subjects.ReplaySubject;
 import io.reactivex.rxjava3.subjects.Subject;
+
+import io.reactivex.rxjava3.subjects.ReplaySubject;
 
 class InvocationRequest {
     private final Type returnType;
-    private final Subject<Object> pendingCall = ReplaySubject.create();
+    private final Subject<Object> pendingCall = ReplaySubject.createWithSize(1);
     private final String invocationId;
 
     InvocationRequest(Type returnType, String invocationId) {
